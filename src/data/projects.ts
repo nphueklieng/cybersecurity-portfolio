@@ -4,6 +4,8 @@ export type Project = {
   id: string;
   name: string;
   subtitle: string;
+  /** Short label for hierarchy, e.g. "Control plane" — not a marketing badge pile. */
+  label: string;
   kind: ProjectKind;
   featured: boolean;
   year: string;
@@ -25,6 +27,7 @@ export const projects: Project[] = [
     id: "aios",
     name: "AIOS",
     subtitle: "Control plane for AI workforces",
+    label: "Control plane",
     kind: "product",
     featured: true,
     year: "2026",
@@ -64,6 +67,7 @@ export const projects: Project[] = [
     id: "aetherx",
     name: "AetherX",
     subtitle: "Capability clearing for agents",
+    label: "Agent authorization",
     kind: "product",
     featured: true,
     year: "2026",
@@ -92,6 +96,7 @@ export const projects: Project[] = [
     id: "gurtyo",
     name: "GurtYo",
     subtitle: "Anonymous chat with trust and moderation",
+    label: "Secure full-stack",
     kind: "product",
     featured: true,
     year: "2025–2026",
@@ -130,6 +135,7 @@ export const projects: Project[] = [
     id: "fusion-ics",
     name: "Fusion ICS",
     subtitle: "Mentorship and networking platform",
+    label: "Product engineering",
     kind: "product",
     featured: true,
     year: "2024–Present",
@@ -150,6 +156,7 @@ export const projects: Project[] = [
     id: "search-engine",
     name: "Campus search engine",
     subtitle: "CS 121 — information retrieval",
+    label: "Coursework",
     kind: "coursework",
     featured: false,
     year: "2025",
@@ -167,6 +174,7 @@ export const projects: Project[] = [
     id: "file-system",
     name: "Contiguous file system",
     subtitle: "CS 143B — operating systems",
+    label: "Coursework",
     kind: "coursework",
     featured: false,
     year: "2026",

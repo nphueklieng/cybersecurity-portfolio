@@ -3,9 +3,10 @@ export const profile = {
   legalName: "Duangchanok Phueklieng",
   shortName: "Niva",
   title: "Computer Science, UC Irvine",
-  roleLine: "Building toward security engineering",
+  roleLine: "Security-minded software",
+  specialty: "Agent authorization · Control planes · Full-stack systems",
   tagline:
-    "I work on authorization, auditability, and full-stack systems—especially for software that acts on a user’s behalf.",
+    "I design systems where actions are authorized, auditable, and containable—especially when software acts on someone’s behalf.",
   location: "Los Angeles, CA",
   email: "nphueklieng@gmail.com",
   github: "https://github.com/nphueklieng",

@@ -1,6 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
-  <rect width="1200" height="630" fill="#101418"/>
-  <text x="80" y="250" fill="#eceef1" font-family="Georgia, serif" font-size="72" font-weight="600">Niva Phueklieng</text>
-  <text x="80" y="330" fill="#9aa3ad" font-family="Arial, sans-serif" font-size="34">Computer Science, UC Irvine</text>
-  <text x="80" y="420" fill="#6b7380" font-family="Arial, sans-serif" font-size="24">Authorization · control planes · full-stack systems</text>
+  <rect width="1200" height="630" fill="#080b10"/>
+  <circle cx="980" cy="100" r="240" fill="#6fc4b0" fill-opacity="0.1"/>
+  <circle cx="160" cy="540" r="260" fill="#5878aa" fill-opacity="0.1"/>
+  <text x="80" y="230" fill="#6fc4b0" font-family="Arial, sans-serif" font-size="22" letter-spacing="6">SECURITY-MINDED SOFTWARE</text>
+  <text x="80" y="320" fill="#e9eef5" font-family="Arial, sans-serif" font-size="72" font-weight="700">Niva Phueklieng</text>
+  <text x="80" y="390" fill="#8b9aad" font-family="Arial, sans-serif" font-size="30">UC Irvine CS · Agent authorization · Control planes</text>
+  <text x="80" y="520" fill="#5c6b7e" font-family="Consolas, monospace" font-size="22">GPA 3.97 · Los Angeles, CA</text>
 </svg>

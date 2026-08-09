@@ -2,122 +2,90 @@ import { Link } from "react-router-dom";
 import { ProjectCard } from "@/components/ProjectCard";
 import { ExternalLink } from "@/components/ExternalLink";
 import { profile } from "@/data/profile";
-import { featuredProjects } from "@/data/projects";
+import { courseworkProjects, featuredProjects } from "@/data/projects";
 import { assetUrl } from "@/lib/assets";
 
 export function Home() {
   return (
-    <div className="space-y-20">
-      <section className="relative animate-fade" aria-labelledby="hero-heading">
-        <p className="font-mono text-xs tracking-[0.2em] text-[var(--color-accent)] uppercase">
-          {profile.location} · UC Irvine CS · GPA {profile.education.gpa.split(" ")[0]}
+    <div className="space-y-16">
+      <section aria-labelledby="hero-heading">
+        <p className="text-sm text-[var(--color-muted)]">
+          {profile.education.school} · GPA {profile.education.gpa} · {profile.location}
         </p>
-        <h1
-          id="hero-heading"
-          className="font-display mt-4 max-w-3xl text-4xl font-bold tracking-tight text-balance sm:text-5xl md:text-6xl"
-        >
+        <h1 id="hero-heading" className="mt-4 text-4xl sm:text-5xl">
           {profile.displayName}
         </h1>
-        <p className="mt-3 font-display text-xl text-[var(--color-accent)] sm:text-2xl">
+        <p className="mt-3 text-lg text-[var(--color-muted)]">
           {profile.title}
+          <span className="text-[var(--color-faint)]"> — {profile.roleLine}</span>
         </p>
-        <p className="mt-5 max-w-2xl text-base leading-relaxed text-[var(--color-muted)] sm:text-lg">
+        <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-[var(--color-muted)]">
           {profile.tagline}
         </p>
 
-        <ul className="mt-6 flex flex-wrap gap-2" aria-label="Focus areas">
-          {profile.focusAreas.map((area) => (
-            <li
-              key={area}
-              className="rounded-full border border-[var(--color-line)] bg-[var(--color-bg-elevated)] px-3 py-1.5 text-xs text-[var(--color-muted)]"
-            >
-              {area}
+        <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
+          <a
+            href={assetUrl("resume.pdf")}
+            className="bg-[var(--color-accent)] px-4 py-2.5 font-medium text-[#101418] no-underline hover:opacity-90"
+            download
+          >
+            Resume
+          </a>
+          <ExternalLink href={profile.linkedin} className="text-[var(--color-muted)] no-underline hover:text-[var(--color-accent)]">
+            LinkedIn
+          </ExternalLink>
+          <ExternalLink href={profile.github} className="text-[var(--color-muted)] no-underline hover:text-[var(--color-accent)]">
+            GitHub
+          </ExternalLink>
+          <a
+            href={`mailto:${profile.email}`}
+            className="text-[var(--color-muted)] no-underline hover:text-[var(--color-accent)]"
+          >
+            Email
+          </a>
+        </div>
+      </section>
+
+      <section aria-labelledby="work-heading">
+        <div className="mb-6 flex items-end justify-between gap-4">
+          <h2 id="work-heading" className="text-2xl sm:text-3xl">
+            Selected work
+          </h2>
+          <Link
+            to="/about"
+            className="hidden text-sm text-[var(--color-faint)] no-underline hover:text-[var(--color-accent)] sm:inline"
+          >
+            About me
+          </Link>
+        </div>
+
+        <div>
+          {featuredProjects.map((project) => (
+            <ProjectCard key={project.id} project={project} />
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="coursework-heading">
+        <h2 id="coursework-heading" className="text-xl text-[var(--color-muted)]">
+          Coursework
+        </h2>
+        <ul className="mt-4 space-y-3">
+          {courseworkProjects.map((project) => (
+            <li key={project.id} className="flex flex-wrap items-baseline justify-between gap-2 text-sm">
+              <div>
+                <Link
+                  to={`/work/${project.id}`}
+                  className="text-[var(--color-ink)] no-underline hover:text-[var(--color-accent)]"
+                >
+                  {project.name}
+                </Link>
+                <span className="text-[var(--color-faint)]"> — {project.subtitle}</span>
+              </div>
+              <span className="text-[var(--color-faint)]">{project.year}</span>
             </li>
           ))}
         </ul>
-
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Link
-            to="/projects"
-            className="rounded-md bg-[var(--color-accent)] px-4 py-2.5 text-sm font-semibold text-[#0b0f14] no-underline transition-opacity hover:opacity-90"
-          >
-            View projects
-          </Link>
-          <a
-            href={assetUrl("resume.pdf")}
-            className="rounded-md border border-[var(--color-line)] bg-[var(--color-bg-elevated)] px-4 py-2.5 text-sm font-medium text-[var(--color-ink)] no-underline hover:border-[var(--color-accent-dim)]"
-            download
-          >
-            Download resume
-          </a>
-          <ExternalLink
-            href={profile.github}
-            className="rounded-md border border-[var(--color-line)] px-4 py-2.5 text-sm text-[var(--color-muted)] no-underline hover:text-[var(--color-ink)]"
-          >
-            GitHub
-          </ExternalLink>
-          <ExternalLink
-            href={profile.linkedin}
-            className="rounded-md border border-[var(--color-line)] px-4 py-2.5 text-sm text-[var(--color-muted)] no-underline hover:text-[var(--color-ink)]"
-          >
-            LinkedIn
-          </ExternalLink>
-        </div>
-      </section>
-
-      <section aria-labelledby="featured-heading">
-        <div className="mb-6 flex items-end justify-between gap-4">
-          <div>
-            <h2 id="featured-heading" className="font-display text-2xl font-bold sm:text-3xl">
-              Featured work
-            </h2>
-            <p className="mt-2 max-w-2xl text-sm text-[var(--color-muted)]">
-              Security-minded systems and software projects grounded in real repositories and
-              verified resume experience—not filler.
-            </p>
-          </div>
-          <Link
-            to="/projects"
-            className="hidden text-sm text-[var(--color-accent)] no-underline hover:underline sm:inline"
-          >
-            All projects
-          </Link>
-        </div>
-        <div className="grid gap-4 md:grid-cols-2">
-          {featuredProjects.slice(0, 6).map((project, i) => (
-            <ProjectCard key={project.id} project={project} index={i} />
-          ))}
-        </div>
-      </section>
-
-      <section
-        className="surface rounded-xl p-6 sm:p-8"
-        aria-labelledby="strengths-heading"
-      >
-        <h2 id="strengths-heading" className="font-display text-2xl font-bold">
-          Technical strengths
-        </h2>
-        <div className="mt-6 grid gap-6 sm:grid-cols-3">
-          {[
-            {
-              title: "Authorization & control planes",
-              body: "Agent identity, capability clearing, policy gateways, approvals, and kill-switch containment.",
-            },
-            {
-              title: "Secure full-stack delivery",
-              body: "TypeScript/React frontends with hardened APIs, sessions, rate limits, moderation, and deploy pipelines.",
-            },
-            {
-              title: "Systems foundations",
-              body: "Go services, Postgres/Redis, IR/search, and OS-level coursework that keeps designs grounded.",
-            },
-          ].map((item) => (
-            <div key={item.title}>
-              <h3 className="text-sm font-semibold text-[var(--color-accent)]">{item.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--color-muted)]">{item.body}</p>
-            </div>
-          ))}
-        </div>
       </section>
     </div>
   );

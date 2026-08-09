@@ -7,108 +7,79 @@ export function ProjectDetail() {
   const project = id ? getProject(id) : undefined;
 
   if (!project) {
-    return <Navigate to="/projects" replace />;
+    return <Navigate to="/" replace />;
   }
 
   return (
-    <article className="animate-fade mx-auto max-w-3xl">
+    <article className="max-w-2xl">
       <Link
-        to="/projects"
-        className="text-sm text-[var(--color-muted)] no-underline hover:text-[var(--color-accent)]"
+        to="/"
+        className="text-sm text-[var(--color-faint)] no-underline hover:text-[var(--color-accent)]"
       >
-        ← All projects
+        ← Work
       </Link>
 
-      <header className="mt-4 border-b border-[var(--color-line)] pb-8">
-        <p className="font-mono text-xs tracking-wide text-[var(--color-accent)] uppercase">
-          {project.year}
-        </p>
-        <h1 className="font-display mt-2 text-3xl font-bold sm:text-4xl">{project.name}</h1>
+      <header className="mt-5 border-b border-[var(--color-line)] pb-8">
+        <p className="text-sm text-[var(--color-faint)]">{project.year}</p>
+        <h1 className="mt-2 text-3xl sm:text-4xl">{project.name}</h1>
         <p className="mt-2 text-lg text-[var(--color-muted)]">{project.subtitle}</p>
-
-        <div className="mt-5 flex flex-wrap gap-3">
-          {project.githubUrl && project.sourceVisibility === "public" && (
-            <ExternalLink
-              href={project.githubUrl}
-              className="rounded-md bg-[var(--color-accent)] px-3 py-2 text-sm font-semibold text-[#0b0f14] no-underline"
-            >
-              View on GitHub
-            </ExternalLink>
-          )}
-          {project.githubUrl && project.sourceVisibility === "private" && (
-            <span className="rounded-md border border-[var(--color-line)] px-3 py-2 text-sm text-[var(--color-muted)]">
-              Private repository — available on request
-            </span>
-          )}
-          {project.liveUrl && (
-            <ExternalLink
-              href={project.liveUrl}
-              className="rounded-md border border-[var(--color-line)] px-3 py-2 text-sm no-underline hover:border-[var(--color-accent-dim)]"
-            >
-              Live demo
-            </ExternalLink>
-          )}
-        </div>
+        {project.githubUrl && (
+          <ExternalLink
+            href={project.githubUrl}
+            className="mt-5 inline-block text-sm text-[var(--color-accent)] no-underline hover:underline"
+          >
+            View source on GitHub
+          </ExternalLink>
+        )}
       </header>
 
       <div className="mt-8 space-y-8 text-[15px] leading-relaxed">
         <section>
-          <h2 className="font-display text-xl font-bold">Problem</h2>
+          <h2 className="text-lg">Overview</h2>
+          <p className="mt-2 text-[var(--color-muted)]">{project.summary}</p>
+        </section>
+        <section>
+          <h2 className="text-lg">Context</h2>
           <p className="mt-2 text-[var(--color-muted)]">{project.problem}</p>
         </section>
         <section>
-          <h2 className="font-display text-xl font-bold">Solution</h2>
+          <h2 className="text-lg">Approach</h2>
           <p className="mt-2 text-[var(--color-muted)]">{project.solution}</p>
         </section>
         <section>
-          <h2 className="font-display text-xl font-bold">My contribution</h2>
+          <h2 className="text-lg">What I built</h2>
           <p className="mt-2 text-[var(--color-muted)]">{project.contribution}</p>
         </section>
         {project.architecture && (
           <section>
-            <h2 className="font-display text-xl font-bold">Architecture / implementation</h2>
+            <h2 className="text-lg">Implementation notes</h2>
             <p className="mt-2 text-[var(--color-muted)]">{project.architecture}</p>
           </section>
         )}
-        <section>
-          <h2 className="font-display text-xl font-bold">Security concepts</h2>
-          <ul className="mt-3 list-disc space-y-1 pl-5 text-[var(--color-muted)]">
-            {project.securityConcepts.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </section>
-        <section>
-          <h2 className="font-display text-xl font-bold">Technologies</h2>
-          <ul className="mt-3 flex flex-wrap gap-2">
-            {project.technologies.map((tech) => (
-              <li
-                key={tech}
-                className="rounded-md bg-[var(--color-bg-soft)] px-2.5 py-1 font-mono text-xs text-[var(--color-muted)]"
-              >
-                {tech}
-              </li>
-            ))}
-          </ul>
-        </section>
-        {project.results && project.results.length > 0 && (
+        {project.securityNotes && project.securityNotes.length > 0 && (
           <section>
-            <h2 className="font-display text-xl font-bold">Verified outcomes</h2>
+            <h2 className="text-lg">Security focus</h2>
             <ul className="mt-3 list-disc space-y-1 pl-5 text-[var(--color-muted)]">
-              {project.results.map((item) => (
+              {project.securityNotes.map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>
           </section>
         )}
         <section>
-          <h2 className="font-display text-xl font-bold">Highlights</h2>
-          <ul className="mt-3 list-disc space-y-1 pl-5 text-[var(--color-muted)]">
-            {project.highlights.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
+          <h2 className="text-lg">Stack</h2>
+          <p className="mt-2 text-[var(--color-muted)]">{project.technologies.join(" · ")}</p>
         </section>
+        {project.outcomes && project.outcomes.length > 0 && (
+          <section>
+            <h2 className="text-lg">Outcomes</h2>
+            <ul className="mt-3 list-disc space-y-1 pl-5 text-[var(--color-muted)]">
+              {project.outcomes.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </section>
+        )}
       </div>
     </article>
   );

@@ -4,63 +4,61 @@ import { assetUrl } from "@/lib/assets";
 
 export function Contact() {
   return (
-    <div className="animate-fade mx-auto max-w-2xl space-y-8">
+    <div className="max-w-xl space-y-10">
       <header>
-        <h1 className="font-display text-3xl font-bold sm:text-4xl">Contact</h1>
-        <p className="mt-3 text-[var(--color-muted)]">
-          Best reached by email or LinkedIn for internships, security-engineering roles, and
-          project walkthroughs of private repositories.
+        <h1 className="text-3xl sm:text-4xl">Contact</h1>
+        <p className="mt-4 text-[16px] leading-relaxed text-[var(--color-muted)]">
+          For internships, security-minded software roles, or a walkthrough of project code,
+          email is best.
         </p>
       </header>
 
-      <ul className="space-y-3">
-        <li className="surface flex flex-col gap-1 rounded-xl p-5 sm:flex-row sm:items-center sm:justify-between">
-          <span className="text-sm text-[var(--color-faint)]">Email</span>
-          <a
-            href={`mailto:${profile.email}`}
-            className="font-medium text-[var(--color-accent)] no-underline hover:underline"
-          >
-            {profile.email}
-          </a>
-        </li>
-        <li className="surface flex flex-col gap-1 rounded-xl p-5 sm:flex-row sm:items-center sm:justify-between">
-          <span className="text-sm text-[var(--color-faint)]">LinkedIn</span>
-          <ExternalLink
-            href={profile.linkedin}
-            className="font-medium text-[var(--color-accent)] no-underline hover:underline"
-          >
-            linkedin.com/in/niva-duangchanok-phueklieng
-          </ExternalLink>
-        </li>
-        <li className="surface flex flex-col gap-1 rounded-xl p-5 sm:flex-row sm:items-center sm:justify-between">
-          <span className="text-sm text-[var(--color-faint)]">GitHub</span>
-          <ExternalLink
-            href={profile.github}
-            className="font-medium text-[var(--color-accent)] no-underline hover:underline"
-          >
-            github.com/{profile.githubHandle}
-          </ExternalLink>
-        </li>
-        <li className="surface flex flex-col gap-1 rounded-xl p-5 sm:flex-row sm:items-center sm:justify-between">
-          <span className="text-sm text-[var(--color-faint)]">Location</span>
-          <span className="font-medium">{profile.location}</span>
-        </li>
-        {profile.phone && (
-          <li className="surface flex flex-col gap-1 rounded-xl p-5 sm:flex-row sm:items-center sm:justify-between">
-            <span className="text-sm text-[var(--color-faint)]">Phone</span>
-            <a href={`tel:${profile.phone}`} className="font-medium no-underline">
-              {profile.phone}
+      <dl className="space-y-5 border-t border-[var(--color-line)] pt-6 text-sm">
+        <div className="sm:grid sm:grid-cols-[6rem_1fr] sm:gap-4">
+          <dt className="text-[var(--color-faint)]">Email</dt>
+          <dd>
+            <a
+              href={`mailto:${profile.email}`}
+              className="text-[var(--color-ink)] no-underline hover:text-[var(--color-accent)]"
+            >
+              {profile.email}
             </a>
-          </li>
-        )}
-      </ul>
+          </dd>
+        </div>
+        <div className="sm:grid sm:grid-cols-[6rem_1fr] sm:gap-4">
+          <dt className="text-[var(--color-faint)]">LinkedIn</dt>
+          <dd>
+            <ExternalLink
+              href={profile.linkedin}
+              className="text-[var(--color-ink)] no-underline hover:text-[var(--color-accent)]"
+            >
+              niva-duangchanok-phueklieng
+            </ExternalLink>
+          </dd>
+        </div>
+        <div className="sm:grid sm:grid-cols-[6rem_1fr] sm:gap-4">
+          <dt className="text-[var(--color-faint)]">GitHub</dt>
+          <dd>
+            <ExternalLink
+              href={profile.github}
+              className="text-[var(--color-ink)] no-underline hover:text-[var(--color-accent)]"
+            >
+              @{profile.githubHandle}
+            </ExternalLink>
+          </dd>
+        </div>
+        <div className="sm:grid sm:grid-cols-[6rem_1fr] sm:gap-4">
+          <dt className="text-[var(--color-faint)]">Based in</dt>
+          <dd className="text-[var(--color-muted)]">{profile.location}</dd>
+        </div>
+      </dl>
 
       <a
         href={assetUrl("resume.pdf")}
-        className="inline-flex rounded-md bg-[var(--color-accent)] px-4 py-2.5 text-sm font-semibold text-[#0b0f14] no-underline"
+        className="inline-block bg-[var(--color-accent)] px-4 py-2.5 text-sm font-medium text-[#101418] no-underline hover:opacity-90"
         download
       >
-        Download resume (PDF)
+        Resume (PDF)
       </a>
     </div>
   );

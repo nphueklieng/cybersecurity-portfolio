@@ -1,11 +1,12 @@
 export const profile = {
-  displayName: "Niva Phueklieng",
+  displayName: "Duangchanok Phueklieng",
   legalName: "Duangchanok Phueklieng",
-  shortName: "Niva",
-  title: "CS student at UC Irvine",
-  roleLine: "I work on auth, audit logs, and agent permissions",
+  shortName: "Duangchanok",
+  title: "Software engineer, security focus",
+  schoolLine: "UC Irvine CS · GPA 3.97",
   tagline:
-    "Most of my recent projects are about stopping AI agents from getting a free pass with raw API keys. I also ship regular full-stack product work when that's what the team needs.",
+    "I build authorization for AI agents: who they are, what they can do, and how you shut them down when something goes wrong.",
+  seeking: "Looking for a Summer 2027 security or infrastructure internship.",
   location: "Los Angeles",
   email: "nphueklieng@gmail.com",
   github: "https://github.com/nphueklieng",
@@ -21,9 +22,8 @@ export const profile = {
     gpa: "3.97",
   },
   about: [
-    "I'm a CS major at UCI. The security stuff clicked for me when I started building agent tooling and realized nobody had a clean answer for “who approved this action?”",
-    "So I've been building that answer: agent identities, scoped grants, approval queues, ledgers, kill switches. Outside of that I still write a lot of React/Node/Postgres for campus product work. I like the unglamorous parts done right. Sessions. Rate limits. Not committing secrets.",
-    "I've also done honors research, tutoring, and a mentorship app with a big undergrad team. If you're hiring for an internship where I can own a real slice of a system, email me.",
+    "CS student at UC Irvine. I got into this work while building agent tooling and realizing access was often just a shared API key. That led me into identity, scoped permissions, approval flows, ledgers, and kill switches.",
+    "I also ship product work on campus in React, Node, and Postgres. I care about the boring parts: sessions, rate limits, secrets that never land in git. If you're hiring interns who can own a real piece of a system, email me.",
   ],
   siteUrl: "https://nphueklieng.github.io/cybersecurity-portfolio",
 } as const;

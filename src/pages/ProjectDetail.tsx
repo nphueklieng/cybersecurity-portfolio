@@ -2,71 +2,94 @@ import { Link, Navigate, useParams } from "react-router-dom";
 import { ExternalLink } from "@/components/ExternalLink";
 import { profile } from "@/data/profile";
 import { getProject } from "@/data/projects";
+import { useDocumentTitle } from "@/hooks/useDocumentTitle";
+import { assetUrl } from "@/lib/assets";
 
 export function ProjectDetail() {
   const { id } = useParams();
   const project = id ? getProject(id) : undefined;
+
+  useDocumentTitle(project?.name);
 
   if (!project) {
     return <Navigate to="/" replace />;
   }
 
   const isPrivate = !project.githubUrl && project.kind === "product";
+  const diagramSrc = project.diagram ? assetUrl(project.diagram) : null;
 
   return (
-    <article className="max-w-xl">
+    <article className="page-section max-w-3xl pt-10">
       <Link
-        to="/#work"
-        className="text-sm text-[var(--color-faint)] no-underline hover:text-[var(--color-accent)]"
+        to={{ pathname: "/", hash: "projects" }}
+        className="text-sm text-[#555] no-underline transition-colors hover:text-[#8faec9]"
       >
-        ← Projects
+        Back to work
       </Link>
 
-      <header className="mt-5 border-b border-[var(--color-line)] pb-8">
-        <p className="text-sm text-[var(--color-faint)]">
+      <header className="mt-8 border-b border-[rgba(255,255,255,0.07)] pb-10">
+        <p className="font-mono text-xs tracking-wide text-[#555]">
           {project.year} · {project.label}
         </p>
-        <h1 className="font-display mt-2 text-3xl font-semibold sm:text-4xl">{project.name}</h1>
-        <p className="mt-2 text-lg text-[var(--color-muted)]">{project.subtitle}</p>
+        <h1 className="font-display mt-3 text-3xl font-light tracking-tight text-[#e8e8e8] sm:text-4xl">
+          {project.name}
+        </h1>
+        <p className="mt-4 text-lg font-light leading-relaxed text-[#888]">{project.subtitle}</p>
 
         {project.githubUrl ? (
           <ExternalLink
             href={project.githubUrl}
-            className="mt-5 inline-block text-sm text-[var(--color-accent)] no-underline hover:underline"
+            className="mt-6 inline-block text-sm text-[#8faec9] no-underline transition-colors hover:text-[#e8e8e8]"
           >
             GitHub
           </ExternalLink>
         ) : isPrivate ? (
-          <p className="mt-5 text-sm text-[var(--color-muted)]">
-            Code isn’t public.{" "}
+          <p className="mt-6 text-sm text-[#888]">
+            Code is not public yet.{" "}
             <a
               href={`mailto:${profile.email}?subject=${encodeURIComponent(`${project.name} walkthrough`)}`}
-              className="text-[var(--color-accent)] no-underline hover:underline"
+              className="text-[#8faec9] no-underline transition-colors hover:text-[#e8e8e8]"
             >
-              Email me
-            </a>{" "}
-            if you want a walkthrough.
+              Email for a walkthrough
+            </a>
+            .
           </p>
         ) : null}
       </header>
 
-      <div className="mt-8 space-y-8 text-[15px] leading-relaxed">
+      {diagramSrc ? (
+        <img
+          src={diagramSrc}
+          alt={`${project.name} architecture diagram`}
+          className="mt-10 w-full border border-[rgba(255,255,255,0.07)] bg-[#111]"
+        />
+      ) : null}
+
+      <div className="mt-12 space-y-12 text-[15px] leading-relaxed">
         <section>
-          <h2 className="font-display text-lg font-semibold">Why I built it</h2>
-          <p className="mt-2 text-[var(--color-muted)]">{project.problem}</p>
+          <h2 className="font-display text-xl font-light tracking-tight text-[#e8e8e8]">
+            Why I built it
+          </h2>
+          <p className="mt-3 text-[#888]">{project.problem}</p>
         </section>
         <section>
-          <h2 className="font-display text-lg font-semibold">What it does</h2>
-          <p className="mt-2 text-[var(--color-muted)]">{project.solution}</p>
+          <h2 className="font-display text-xl font-light tracking-tight text-[#e8e8e8]">
+            What it does
+          </h2>
+          <p className="mt-3 text-[#888]">{project.solution}</p>
         </section>
         <section>
-          <h2 className="font-display text-lg font-semibold">My part</h2>
-          <p className="mt-2 text-[var(--color-muted)]">{project.contribution}</p>
+          <h2 className="font-display text-xl font-light tracking-tight text-[#e8e8e8]">
+            My part
+          </h2>
+          <p className="mt-3 text-[#888]">{project.contribution}</p>
         </section>
         {project.outcomes && project.outcomes.length > 0 && (
           <section>
-            <h2 className="font-display text-lg font-semibold">Where it landed</h2>
-            <ul className="mt-2 list-disc space-y-1 pl-5 text-[var(--color-muted)]">
+            <h2 className="font-display text-xl font-light tracking-tight text-[#e8e8e8]">
+              Results
+            </h2>
+            <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[#888]">
               {project.outcomes.map((item) => (
                 <li key={item}>{item}</li>
               ))}
@@ -75,8 +98,10 @@ export function ProjectDetail() {
         )}
         {project.securityNotes && project.securityNotes.length > 0 && (
           <section>
-            <h2 className="font-display text-lg font-semibold">Security bits</h2>
-            <ul className="mt-2 list-disc space-y-1 pl-5 text-[var(--color-muted)]">
+            <h2 className="font-display text-xl font-light tracking-tight text-[#e8e8e8]">
+              Security
+            </h2>
+            <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[#888]">
               {project.securityNotes.map((item) => (
                 <li key={item}>{item}</li>
               ))}
@@ -85,15 +110,17 @@ export function ProjectDetail() {
         )}
         {project.architecture && (
           <section>
-            <h2 className="font-display text-lg font-semibold">How it’s put together</h2>
-            <p className="mt-2 text-[var(--color-muted)]">{project.architecture}</p>
+            <h2 className="font-display text-xl font-light tracking-tight text-[#e8e8e8]">
+              Architecture
+            </h2>
+            <p className="mt-3 text-[#888]">{project.architecture}</p>
           </section>
         )}
         <section>
-          <h2 className="font-display text-lg font-semibold">Stack</h2>
-          <p className="mt-2 text-sm text-[var(--color-muted)]">
-            {project.technologies.join(", ")}
-          </p>
+          <h2 className="font-display text-xl font-light tracking-tight text-[#e8e8e8]">
+            Stack
+          </h2>
+          <p className="mt-3 text-sm text-[#555]">{project.technologies.join(", ")}</p>
         </section>
       </div>
     </article>

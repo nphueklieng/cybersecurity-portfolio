@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" role="img" aria-labelledby="title desc">
+  <title id="title">AIOS architecture</title>
+  <desc id="desc">Agents call an enforcement gateway; control API manages registry and policy; Postgres and Redis back ledger and kill state.</desc>
+  <rect width="1200" height="640" fill="#111111"/>
+  <g stroke="rgba(255,255,255,0.07)" stroke-width="1" opacity="0.9">
+    <path d="M0 80 H1200 M0 160 H1200 M0 240 H1200 M0 320 H1200 M0 400 H1200 M0 480 H1200 M0 560 H1200"/>
+    <path d="M80 0 V640 M160 0 V640 M240 0 V640 M320 0 V640 M400 0 V640 M480 0 V640 M560 0 V640 M640 0 V640 M720 0 V640 M800 0 V640 M880 0 V640 M960 0 V640 M1040 0 V640 M1120 0 V640"/>
+  </g>
+  <text x="48" y="52" fill="#8faec9" font-family="IBM Plex Mono, monospace" font-size="18" font-weight="500">AIOS / control plane</text>
+  <text x="48" y="78" fill="#555555" font-family="IBM Plex Mono, monospace" font-size="13">deny-by-default authorize / ledger / kill</text>
+
+  <rect x="64" y="160" width="200" height="88" fill="#080808" stroke="#8faec9" stroke-width="2"/>
+  <text x="164" y="200" text-anchor="middle" fill="#e8e8e8" font-family="Space Grotesk, sans-serif" font-size="22">Agents</text>
+  <text x="164" y="226" text-anchor="middle" fill="#888888" font-family="IBM Plex Mono, monospace" font-size="12">register / tools</text>
+
+  <path d="M280 204 H360" stroke="#8faec9" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <rect x="360" y="148" width="240" height="112" fill="#080808" stroke="#8faec9" stroke-width="2.5"/>
+  <text x="480" y="192" text-anchor="middle" fill="#e8e8e8" font-family="Space Grotesk, sans-serif" font-size="22">Enforcement</text>
+  <text x="480" y="218" text-anchor="middle" fill="#e8e8e8" font-family="Space Grotesk, sans-serif" font-size="22">gateway</text>
+  <text x="480" y="242" text-anchor="middle" fill="#8faec9" font-family="IBM Plex Mono, monospace" font-size="12">authorize path</text>
+
+  <path d="M600 204 H680" stroke="#8faec9" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <rect x="680" y="148" width="240" height="112" fill="#080808" stroke="#888888" stroke-width="2"/>
+  <text x="800" y="192" text-anchor="middle" fill="#e8e8e8" font-family="Space Grotesk, sans-serif" font-size="22">Control API</text>
+  <text x="800" y="218" text-anchor="middle" fill="#888888" font-family="IBM Plex Mono, monospace" font-size="12">registry / policy</text>
+  <text x="800" y="240" text-anchor="middle" fill="#888888" font-family="IBM Plex Mono, monospace" font-size="12">admin / audit</text>
+
+  <rect x="360" y="360" width="200" height="96" fill="#080808" stroke="#888888" stroke-width="2"/>
+  <text x="460" y="404" text-anchor="middle" fill="#e8e8e8" font-family="Space Grotesk, sans-serif" font-size="20">Postgres</text>
+  <text x="460" y="430" text-anchor="middle" fill="#888888" font-family="IBM Plex Mono, monospace" font-size="12">source of truth</text>
+
+  <rect x="640" y="360" width="200" height="96" fill="#080808" stroke="#8faec9" stroke-width="2"/>
+  <text x="740" y="404" text-anchor="middle" fill="#e8e8e8" font-family="Space Grotesk, sans-serif" font-size="20">Redis</text>
+  <text x="740" y="430" text-anchor="middle" fill="#8faec9" font-family="IBM Plex Mono, monospace" font-size="12">kill flags / pub-sub</text>
+
+  <path d="M480 260 V360" stroke="#555555" stroke-width="1.5" fill="none" marker-end="url(#arrowGray)"/>
+  <path d="M800 260 V320 H740 V360" stroke="#555555" stroke-width="1.5" fill="none" marker-end="url(#arrowGray)"/>
+
+  <rect x="64" y="520" width="280" height="56" fill="#080808" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+  <text x="80" y="544" fill="#8faec9" font-family="IBM Plex Mono, monospace" font-size="13">LEDGER</text>
+  <text x="80" y="564" fill="#888888" font-family="IBM Plex Sans, sans-serif" font-size="14">append-only authorize decisions</text>
+
+  <rect x="380" y="520" width="280" height="56" fill="#080808" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+  <text x="396" y="544" fill="#8faec9" font-family="IBM Plex Mono, monospace" font-size="13">KILL</text>
+  <text x="396" y="564" fill="#888888" font-family="IBM Plex Sans, sans-serif" font-size="14">tenant-scoped revoke, fail closed</text>
+
+  <rect x="696" y="520" width="280" height="56" fill="#080808" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+  <text x="712" y="544" fill="#8faec9" font-family="IBM Plex Mono, monospace" font-size="13">OPERATOR UI</text>
+  <text x="712" y="564" fill="#888888" font-family="IBM Plex Sans, sans-serif" font-size="14">agents / policies / audit</text>
+
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#8faec9"/>
+    </marker>
+    <marker id="arrowGray" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#555555"/>
+    </marker>
+  </defs>
+</svg>

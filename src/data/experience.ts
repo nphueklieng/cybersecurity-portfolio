@@ -14,7 +14,7 @@ export type AwardItem = {
   detail: string;
 };
 
-/** Experience and awards taken from resume-2025.pdf — no invented roles. */
+/** Experience and awards from resume. No invented roles. */
 export const experience: ExperienceItem[] = [
   {
     id: "fusion",
@@ -25,8 +25,8 @@ export const experience: ExperienceItem[] = [
     end: "Present",
     bullets: [
       "Building a mentorship/networking app with ~15 undergrad designers and developers.",
-      "Shipped 10+ features aimed at a few hundred early-career users.",
-      "React, Tailwind, Node/Express, PostgreSQL.",
+      "Shipped 10+ features across React/Tailwind UI and Node/Express/PostgreSQL APIs.",
+      "Collaborate with designers on matching, profiles, and related product work.",
     ],
   },
   {
@@ -39,7 +39,7 @@ export const experience: ExperienceItem[] = [
     bullets: [
       "Honors research on interactive media / game studies; paper + online archive.",
       "UCI Humanities Core / UROP Research Paper Award.",
-      "Presented to 300+ Campuswide Honors students (engagement up ~30% after the talk).",
+      "Presented to 300+ Campuswide Honors students.",
       "Read and cross-analyzed 30+ scholarly sources for a 20-page paper.",
     ],
   },
@@ -51,7 +51,7 @@ export const experience: ExperienceItem[] = [
     start: "May 2023",
     end: "August 2023",
     bullets: [
-      "60+ tutoring sessions; most students improved in the courses we covered.",
+      "60+ tutoring sessions covering intro programming and robotics coursework.",
       "Planned 100+ hours of lessons with a group of 7+ tutors.",
       "Ran biweekly events for a ~50 person high school programming club.",
     ],

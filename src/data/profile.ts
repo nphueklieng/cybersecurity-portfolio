@@ -2,13 +2,11 @@ export const profile = {
   displayName: "Niva Phueklieng",
   legalName: "Duangchanok Phueklieng",
   shortName: "Niva",
-  title: "UC Irvine CS",
-  roleLine: "Security-minded software engineer",
-  specialty: "Authorization · Agent identity · Audit & containment",
+  title: "CS student at UC Irvine",
+  roleLine: "I work on auth, audit logs, and agent permissions",
   tagline:
-    "I design authorization, audit trails, and containment for systems that act on a user’s behalf—especially agent and tool runtimes.",
-  seeking: "Open to security-minded SWE and AppSec internships.",
-  location: "Los Angeles, CA",
+    "Most of my recent projects are about stopping AI agents from getting a free pass with raw API keys. I also ship regular full-stack product work when that's what the team needs.",
+  location: "Los Angeles",
   email: "nphueklieng@gmail.com",
   github: "https://github.com/nphueklieng",
   githubHandle: "nphueklieng",
@@ -23,12 +21,9 @@ export const profile = {
     gpa: "3.97",
   },
   about: [
-    "I’m a CS student at UC Irvine interested in security engineering: how systems authenticate, authorize, and leave a trail when something goes wrong.",
-    "Lately that has meant agent identity, scoped capabilities instead of shared API keys, approval workflows, and kill-switch style containment. I also ship ordinary product work—React/Node apps, Postgres, Docker—and I care that the boring parts (sessions, rate limits, deploy hygiene) are done carefully.",
-    "I’ve built mentorship software with a campus team, written undergraduate research through the Campuswide Honors Collegium, and tutored programming.",
-    "I’m seeking security-minded software engineering and AppSec internships where I can own a concrete piece of a system end to end.",
+    "I'm a CS major at UCI. The security stuff clicked for me when I started building agent tooling and realized nobody had a clean answer for “who approved this action?”",
+    "So I've been building that answer: agent identities, scoped grants, approval queues, ledgers, kill switches. Outside of that I still write a lot of React/Node/Postgres for campus product work. I like the unglamorous parts done right. Sessions. Rate limits. Not committing secrets.",
+    "I've also done honors research, tutoring, and a mentorship app with a big undergrad team. If you're hiring for an internship where I can own a real slice of a system, email me.",
   ],
-  agentRiskNote:
-    "How I think about agent risk: identity → scoped capability → human approval when needed → immutable receipt → revoke / kill.",
   siteUrl: "https://nphueklieng.github.io/cybersecurity-portfolio",
 } as const;

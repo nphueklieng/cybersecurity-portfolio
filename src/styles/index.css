@@ -1,20 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Syne", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
-  --color-ink: #e9eef5;
-  --color-muted: #8b9aad;
-  --color-faint: #5c6b7e;
-  --color-bg: #080b10;
-  --color-bg-elevated: #10161f;
-  --color-bg-soft: #161e2a;
-  --color-line: #243041;
-  --color-accent: #6fc4b0;
-  --color-accent-dim: #4a9a89;
-  --color-accent-soft: color-mix(in oklab, #6fc4b0 16%, transparent);
+  --color-ink: #eef1f4;
+  --color-muted: #9aa4b2;
+  --color-faint: #6a7382;
+  --color-bg: #0a0d11;
+  --color-panel: #12171e;
+  --color-line: #252b36;
+  --color-accent: #8eb4d0;
+  --color-accent-hot: #c9e0f0;
 }
 
 @layer base {
@@ -28,19 +25,14 @@
     min-height: 100vh;
     font-family: var(--font-sans);
     color: var(--color-ink);
-    background-color: var(--color-bg);
-    background-image:
-      radial-gradient(820px 380px at 8% -12%, rgba(111, 196, 176, 0.07), transparent 55%),
-      linear-gradient(180deg, #0c1118 0%, var(--color-bg) 42%, #06080c 100%);
-    background-attachment: fixed;
+    background: var(--color-bg);
+    background-image: linear-gradient(165deg, #10151c 0%, #0a0d11 40%, #07090c 100%);
     -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-    line-height: 1.55;
+    line-height: 1.6;
   }
 
   ::selection {
-    background: color-mix(in oklab, var(--color-accent) 38%, transparent);
-    color: white;
+    background: color-mix(in oklab, var(--color-accent) 40%, transparent);
   }
 
   a {
@@ -57,9 +49,9 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: -0.03em;
-    line-height: 1.1;
+    line-height: 1.12;
   }
 }
 
@@ -67,46 +59,10 @@
   .font-display {
     font-family: var(--font-display);
   }
-
-  .font-mono {
-    font-family: var(--font-mono);
-  }
-
-  .surface {
-    background: color-mix(in oklab, var(--color-bg-elevated) 88%, transparent);
-    border: 1px solid var(--color-line);
-  }
-
-  .site-shell {
-    background-image:
-      linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
-    background-size: 56px 56px;
-    background-position: center top;
-  }
-}
-
-@keyframes rise-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-rise {
-  animation: rise-in 0.5s ease-out both;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .animate-rise {
-    animation: none !important;
   }
 }

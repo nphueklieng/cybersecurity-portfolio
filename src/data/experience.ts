@@ -24,9 +24,9 @@ export const experience: ExperienceItem[] = [
     start: "December 2024",
     end: "Present",
     bullets: [
-      "Develop a professional networking and mentorship platform with a team of 15 undergraduate designers and developers.",
-      "Implement 10+ application features for networking, mentorship, and career guidance for a prospective user base of 500+ young professionals.",
-      "Build with JavaScript, React, Tailwind CSS, Node.js, Express, and PostgreSQL.",
+      "Building a mentorship/networking app with ~15 undergrad designers and developers.",
+      "Shipped 10+ features aimed at a few hundred early-career users.",
+      "React, Tailwind, Node/Express, PostgreSQL.",
     ],
   },
   {
@@ -37,10 +37,10 @@ export const experience: ExperienceItem[] = [
     start: "February 2024",
     end: "August 2024",
     bullets: [
-      "Published an interdisciplinary research project to the game studies and humanities scholarly landscape.",
-      "Granted the UC Irvine Humanities Core and Undergraduate Research Opportunities Research Paper Award.",
-      "Presented research process and results to 300+ Campuswide Honors undergraduates, with a reported 30% increase in research engagement.",
-      "Cross-analyzed 30+ scholarly works in a 20-page research paper and online archive on social/cultural intersections in interactive media.",
+      "Honors research on interactive media / game studies; paper + online archive.",
+      "UCI Humanities Core / UROP Research Paper Award.",
+      "Presented to 300+ Campuswide Honors students (engagement up ~30% after the talk).",
+      "Read and cross-analyzed 30+ scholarly sources for a 20-page paper.",
     ],
   },
   {
@@ -51,9 +51,9 @@ export const experience: ExperienceItem[] = [
     start: "May 2023",
     end: "August 2023",
     bullets: [
-      "Facilitated 60+ private tutor sessions; academic improvement reported for over 85% of students.",
-      "Coordinated with 7+ interdisciplinary tutors on 100+ hours of frontend and backend lesson plans.",
-      "Launched biweekly outreach events for a high school programming community of 50+.",
+      "60+ tutoring sessions; most students improved in the courses we covered.",
+      "Planned 100+ hours of lessons with a group of 7+ tutors.",
+      "Ran biweekly events for a ~50 person high school programming club.",
     ],
   },
 ];
@@ -62,7 +62,6 @@ export const awards: AwardItem[] = [
   {
     id: "urop",
     title: "UCI UROP Research Paper Award",
-    detail:
-      "UC Irvine Undergraduate Research Opportunity Program Research Paper Award (Humanities Core / undergraduate research recognition).",
+    detail: "For the Humanities Core / honors research paper.",
   },
 ];

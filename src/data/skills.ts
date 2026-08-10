@@ -3,17 +3,17 @@ export type SkillGroup = {
   items: string[];
 };
 
-/** Keep this short—recruiters skim. Evidence from projects + resume only. */
 export const skillGroups: SkillGroup[] = [
   {
     name: "Security",
     items: [
-      "Authorization & policy gateways",
-      "Identity / credentials",
-      "Audit ledgers",
+      "AuthZ / policy gateways",
+      "Agent credentials",
+      "Audit logs",
       "Threat modeling",
-      "Session design",
-      "TLS & rate limiting basics",
+      "Sessions / JWT",
+      "TLS basics",
+      "Rate limiting",
     ],
   },
   {
@@ -21,11 +21,11 @@ export const skillGroups: SkillGroup[] = [
     items: ["TypeScript", "Go", "Python", "JavaScript", "SQL", "C++"],
   },
   {
-    name: "Stack",
+    name: "Tools",
     items: [
       "React",
       "Next.js",
-      "Node.js",
+      "Node",
       "Postgres",
       "Redis",
       "Docker",

@@ -14,60 +14,59 @@ export function ProjectDetail() {
   const isPrivate = !project.githubUrl && project.kind === "product";
 
   return (
-    <article className="animate-rise mx-auto max-w-2xl">
+    <article className="max-w-xl">
       <Link
         to="/#work"
         className="text-sm text-[var(--color-faint)] no-underline hover:text-[var(--color-accent)]"
       >
-        ← Work
+        ← Projects
       </Link>
 
       <header className="mt-5 border-b border-[var(--color-line)] pb-8">
-        <p className="font-mono text-[11px] tracking-[0.14em] text-[var(--color-accent)] uppercase">
-          {project.label} · {project.year}
+        <p className="text-sm text-[var(--color-faint)]">
+          {project.year} · {project.label}
         </p>
-        <h1 className="font-display mt-3 text-4xl font-bold sm:text-5xl">{project.name}</h1>
-        <p className="mt-3 text-lg text-[var(--color-muted)]">{project.subtitle}</p>
-        {project.impact && (
-          <p className="mt-4 text-[15px] text-[var(--color-ink)]">{project.impact}</p>
-        )}
+        <h1 className="font-display mt-2 text-3xl font-semibold sm:text-4xl">{project.name}</h1>
+        <p className="mt-2 text-lg text-[var(--color-muted)]">{project.subtitle}</p>
 
-        <div className="mt-5 flex flex-wrap gap-3">
-          {project.githubUrl ? (
-            <ExternalLink
-              href={project.githubUrl}
-              className="rounded-md bg-[var(--color-accent)] px-3 py-2 text-sm font-semibold text-[#080b10] no-underline"
+        {project.githubUrl ? (
+          <ExternalLink
+            href={project.githubUrl}
+            className="mt-5 inline-block text-sm text-[var(--color-accent)] no-underline hover:underline"
+          >
+            GitHub
+          </ExternalLink>
+        ) : isPrivate ? (
+          <p className="mt-5 text-sm text-[var(--color-muted)]">
+            Code isn’t public.{" "}
+            <a
+              href={`mailto:${profile.email}?subject=${encodeURIComponent(`${project.name} walkthrough`)}`}
+              className="text-[var(--color-accent)] no-underline hover:underline"
             >
-              View source on GitHub
-            </ExternalLink>
-          ) : isPrivate ? (
-            <p className="rounded-md border border-[var(--color-line)] px-3 py-2 text-sm text-[var(--color-muted)]">
-              Source private ·{" "}
-              <a
-                href={`mailto:${profile.email}?subject=${encodeURIComponent(`Walkthrough: ${project.name}`)}`}
-                className="text-[var(--color-accent)] no-underline hover:underline"
-              >
-                request a walkthrough
-              </a>
-            </p>
-          ) : null}
-        </div>
+              Email me
+            </a>{" "}
+            if you want a walkthrough.
+          </p>
+        ) : null}
       </header>
 
       <div className="mt-8 space-y-8 text-[15px] leading-relaxed">
         <section>
-          <h2 className="font-display text-xl font-bold">Problem</h2>
+          <h2 className="font-display text-lg font-semibold">Why I built it</h2>
           <p className="mt-2 text-[var(--color-muted)]">{project.problem}</p>
         </section>
         <section>
-          <h2 className="font-display text-xl font-bold">Approach</h2>
+          <h2 className="font-display text-lg font-semibold">What it does</h2>
           <p className="mt-2 text-[var(--color-muted)]">{project.solution}</p>
-          <p className="mt-3 text-[var(--color-muted)]">{project.contribution}</p>
+        </section>
+        <section>
+          <h2 className="font-display text-lg font-semibold">My part</h2>
+          <p className="mt-2 text-[var(--color-muted)]">{project.contribution}</p>
         </section>
         {project.outcomes && project.outcomes.length > 0 && (
           <section>
-            <h2 className="font-display text-xl font-bold">Outcome</h2>
-            <ul className="mt-3 list-disc space-y-1 pl-5 text-[var(--color-muted)]">
+            <h2 className="font-display text-lg font-semibold">Where it landed</h2>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-[var(--color-muted)]">
               {project.outcomes.map((item) => (
                 <li key={item}>{item}</li>
               ))}
@@ -76,8 +75,8 @@ export function ProjectDetail() {
         )}
         {project.securityNotes && project.securityNotes.length > 0 && (
           <section>
-            <h2 className="font-display text-xl font-bold">Security focus</h2>
-            <ul className="mt-3 list-disc space-y-1 pl-5 text-[var(--color-muted)]">
+            <h2 className="font-display text-lg font-semibold">Security bits</h2>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-[var(--color-muted)]">
               {project.securityNotes.map((item) => (
                 <li key={item}>{item}</li>
               ))}
@@ -86,14 +85,14 @@ export function ProjectDetail() {
         )}
         {project.architecture && (
           <section>
-            <h2 className="font-display text-xl font-bold">Architecture</h2>
+            <h2 className="font-display text-lg font-semibold">How it’s put together</h2>
             <p className="mt-2 text-[var(--color-muted)]">{project.architecture}</p>
           </section>
         )}
         <section>
-          <h2 className="font-display text-xl font-bold">Stack</h2>
-          <p className="mt-2 font-mono text-sm text-[var(--color-muted)]">
-            {project.technologies.join(" · ")}
+          <h2 className="font-display text-lg font-semibold">Stack</h2>
+          <p className="mt-2 text-sm text-[var(--color-muted)]">
+            {project.technologies.join(", ")}
           </p>
         </section>
       </div>

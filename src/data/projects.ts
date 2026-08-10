@@ -4,25 +4,20 @@ export type Project = {
   id: string;
   name: string;
   subtitle: string;
-  /** Short label for hierarchy, e.g. "Control plane" — not a marketing badge pile. */
   label: string;
   kind: ProjectKind;
   featured: boolean;
-  /** Homepage lead row (AIOS / AetherX). */
   flagship?: boolean;
   year: string;
   summary: string;
-  /** One-line impact for homepage cards. */
   impact?: string;
   problem: string;
   solution: string;
   contribution: string;
   technologies: string[];
-  /** Only include when genuinely central—omit for coursework filler. */
   securityNotes?: string[];
   architecture?: string;
   outcomes?: string[];
-  /** Public repos only. Private work is described without a source link. */
   githubUrl?: string;
 };
 
@@ -30,21 +25,21 @@ export const projects: Project[] = [
   {
     id: "aios",
     name: "AIOS",
-    subtitle: "Control plane for AI workforces",
-    label: "Control plane",
+    subtitle: "Control plane for AI agents at work",
+    label: "Go · Postgres · Redis",
     kind: "product",
     featured: true,
     flagship: true,
     year: "2026",
-    impact: "Deny-by-default authorize path, append-only ledger, and tenant kill-switch.",
+    impact: "Policy on the authorize path, a decision ledger, and a kill switch that actually cuts access.",
     summary:
-      "A multi-tenant control plane for registering agents, enforcing policy on the authorize path, recording decisions, and shutting risky agents down quickly.",
+      "A multi-tenant control plane so companies can register agents, decide what they're allowed to do, keep a record, and shut them off fast.",
     problem:
-      "Once teams put agents in production, ambient API keys stop being an access model. You need identity, policy, audit, and a way to contain damage.",
+      "Once agents leave the demo phase, shared API keys fall apart. You need identity, policy, history, and a way to stop a bad agent without rewriting the whole stack.",
     solution:
-      "AIOS is the system of record: register agents, authorize tool use through a gateway, append decisions to a ledger, investigate incidents, and kill access when needed.",
+      "AIOS sits in the middle. Agents register, the gateway authorizes tool use, decisions go on a ledger, and operators can investigate or kill access from a console.",
     contribution:
-      "I built the Go control API and enforcement gateway, Postgres migrations, Python and TypeScript SDKs, Redis kill-switch cache, identity/admin flows, and an operator console for agents, approvals, policies, and audit.",
+      "I wrote the Go control API and enforcement gateway, Postgres migrations, Python/TS SDKs, Redis caching for kill state, identity/admin flows, and the operator UI for agents, approvals, policies, and audit.",
     technologies: [
       "Go",
       "TypeScript",
@@ -57,66 +52,66 @@ export const projects: Project[] = [
       "React",
     ],
     securityNotes: [
-      "Deny-by-default posture for high-risk tool classes",
-      "Separate hot-path authorize gateway",
-      "Credential rotate/revoke and tenant-scoped kill switch",
-      "Append-only decision ledger + admin audit",
-      "STRIDE threat model documented with the product",
+      "High-risk tools fail closed when policy is missing",
+      "Authorize path is a separate process from the control API",
+      "Credential rotate/revoke plus tenant-scoped kill",
+      "Append-only decision ledger and admin audit",
+      "STRIDE notes live with the product docs",
     ],
     architecture:
-      "Control API owns registry and policy; a separate enforcement-gateway process handles authorize latency. Postgres is source of truth; Redis caches kill state with pub/sub invalidation.",
+      "Control API handles registry and policy. Enforcement gateway stays lean for authorize calls. Postgres is source of truth; Redis caches kill flags and invalidates over pub/sub.",
     outcomes: [
-      "Design-partner release at v0.2.0 with CI and a written security control set.",
+      "Shipped a design-partner build at v0.2.0 with CI and a written control set.",
     ],
   },
   {
     id: "aetherx",
     name: "AetherX",
-    subtitle: "Capability clearing for agents",
-    label: "Agent authorization",
+    subtitle: "Ask before an agent acts",
+    label: "Next.js · MCP",
     kind: "product",
     featured: true,
     flagship: true,
     year: "2026",
-    impact: "Scoped clear() grants with approvals, revoke, and immutable receipts.",
+    impact: "Agents call clear() for capabilities. People approve. Receipts stick around.",
     summary:
-      "A clearinghouse where agents request scoped capabilities, humans approve or revoke, and every side effect becomes a receipt.",
+      "A small clearinghouse where agents request scoped capabilities, a human can approve or revoke, and every side effect shows up as a receipt.",
     problem:
-      "Tool-using agents often get long-lived tokens. When something goes wrong, it’s hard to say which agent acted or cut access in one place.",
+      "Agents get long-lived tokens and then nobody can answer which model opened the PR or mailed the customer. Cutting access means rotating secrets by hand.",
     solution:
-      "Agents authenticate as durable identities and call clear() for capabilities. Grants can ask, allow, or deny. Approvals gate risky actions. Revoke takes effect immediately. Outcomes land on a timeline as receipts.",
+      "Agents keep an identity and call clear() instead of holding the raw credential. Grants are ask/allow/deny. Risky stuff waits for a person. Revoke is immediate. The timeline is the audit log.",
     contribution:
-      "I built the Next.js control plane, grant/approval/revoke APIs, a demo connector with real side effects, a small agent SDK, an MCP entrypoint, and an automated loop that proves grant → approve → receipt → revoke.",
+      "I built the Next.js app and APIs, a demo connector that actually writes files, a tiny SDK, an MCP server entry, and a script that walks grant → approve → receipt → revoke so the loop isn't theoretical.",
     technologies: ["TypeScript", "Next.js", "React", "MCP", "Node.js"],
     securityNotes: [
-      "Least-privilege grants instead of ambient credentials",
-      "Human approval for ask-mode clears",
-      "Immediate revoke",
-      "Immutable action receipts",
+      "Grants are scoped; no ambient “here's my PAT”",
+      "Ask-mode clears wait on a human",
+      "Revoke hits right away",
+      "Receipts don't get edited after the fact",
     ],
     architecture:
-      "REST under /api/* for workspace, agents, grants, approvals, and clear(). SDK and MCP clients share the same contract; a local store backs the vertical slice.",
+      "REST under /api/* for workspace, agents, grants, approvals, and clear(). SDK and MCP hit the same contract. Local persistence is enough for the vertical slice.",
     outcomes: [
-      "Local vertical slice exercised end-to-end by an automated proof script.",
+      "Proof script runs the full loop locally against the demo connector.",
     ],
   },
   {
     id: "gurtyo",
     name: "GurtYo",
-    subtitle: "Anonymous chat with trust and moderation",
-    label: "Secure full-stack",
+    subtitle: "Anonymous chat that still fights abuse",
+    label: "TypeScript · WebRTC",
     kind: "product",
     featured: true,
-    year: "2025–2026",
-    impact: "Trust-gated features, moderated media, and hardened production deploy.",
+    year: "2025–26",
+    impact: "Trust scores, text/video moderation, and a deploy path that isn't “hope for the best.”",
     summary:
-      "Full-stack anonymous social chat: verified email, pseudonyms, trust scores, text/video moderation, and a WebRTC recording pipeline with object storage.",
+      "Anonymous social chat with verified email, pseudonyms, trust scores, moderation, and recorded video that never has to bounce through the app server as a big upload.",
     problem:
-      "Anonymous products still need abuse controls, private media handling, and a deploy story that isn’t hand-waved.",
+      "Anonymous products get abused. Media is awkward to store safely. Production setups tend to skip TLS, rate limits, and secret handling until it's too late.",
     solution:
-      "Users get pseudonym identities behind verified email. Features can be gated on trust score. Text goes through AI moderation; video uses AWS Rekognition. Recordings upload via presigned URLs and play back with short-lived signed links.",
+      "Email verification behind a pseudonym. Features can require a trust score. Text and video get moderated (OpenAI + Rekognition). Recordings go straight to object storage with short-lived play URLs.",
     contribution:
-      "I implemented the TypeScript client and server, Prisma/Postgres model, Socket.io paths, moderation pipeline, nginx rate limiting and TLS layout, production Docker Compose, and CI with typecheck, build, and npm audit.",
+      "Client and server in TypeScript, Prisma/Postgres, Socket.io, the moderation path, nginx rate limits/TLS layout, Docker Compose for prod, and CI that typechecks, builds, and runs npm audit.",
     technologies: [
       "TypeScript",
       "React",
@@ -132,71 +127,63 @@ export const projects: Project[] = [
       "Docker",
     ],
     securityNotes: [
-      "JWT + refresh session design",
-      "Presigned uploads; signed playback URLs",
-      "Rate limiting and TLS termination at nginx",
-      "Production secrets checklist (no secrets in git)",
+      "JWT + rotating refresh tokens",
+      "Presigned upload, signed playback",
+      "Rate limits and TLS at nginx",
+      "Secrets stay out of git",
     ],
     architecture:
-      "Client records locally, requests a presigned URL, uploads to object storage, then finalizes for server verification and Rekognition. Live sessions sample frames over Socket.io.",
+      "Browser records, asks for a presigned URL, uploads to storage, then tells the server to finish and run Rekognition. Live chats sample frames over Socket.io.",
   },
   {
     id: "fusion-ics",
     name: "Fusion ICS",
-    subtitle: "Mentorship and networking platform",
-    label: "Product engineering",
+    subtitle: "Mentorship app for campus",
+    label: "React · Express",
     kind: "product",
     featured: true,
-    year: "2024–Present",
-    impact: "10+ features shipped with a 15-person campus product team.",
+    year: "2024–now",
+    impact: "Shipped features on a ~15 person undergrad team.",
     summary:
-      "Campus collaboration building a mentorship and professional networking app for early-career users.",
+      "Networking and mentorship product under UCI's Fusion ICS program.",
     problem:
-      "Students and young professionals need structured mentorship tooling beyond ad-hoc social networks.",
+      "Early-career folks need something more structured than “join this Discord.”",
     solution:
-      "A web app for networking, mentorship, and career guidance under UC Irvine’s Fusion ICS program.",
+      "A web app for mentorship matches, networking, and career guidance built by a mixed design/dev team.",
     contribution:
-      "Full-stack work on a team of ~15. I shipped features across a React/Tailwind frontend and Node/Express/PostgreSQL backend aimed at hundreds of prospective users.",
+      "Full-stack features on React/Tailwind with a Node/Express/Postgres backend. Ten-plus features landed for a prospective user base in the hundreds.",
     technologies: ["JavaScript", "React", "Tailwind CSS", "Node.js", "Express", "PostgreSQL"],
     outcomes: [
-      "10+ shipped features with a cross-functional undergraduate team.",
+      "10+ features shipped with designers and other developers on the team.",
     ],
   },
   {
     id: "search-engine",
     name: "Campus search engine",
-    subtitle: "CS 121 — information retrieval",
-    label: "Coursework",
+    subtitle: "CS 121",
+    label: "Python",
     kind: "coursework",
     featured: false,
     year: "2025",
-    summary:
-      "Inverted-index search over a campus web corpus, with parsing, ranking, and a query interface.",
-    problem:
-      "Index and rank a large set of campus pages with usable query performance for a course assignment.",
-    solution:
-      "A Python pipeline: parse documents, build an inverted index, rank queries, optional summarization.",
-    contribution:
-      "Implemented indexer, ranker/searcher, document store handling, and app entrypoints.",
-    technologies: ["Python", "Information retrieval"],
+    summary: "Inverted index and ranker over a campus web crawl.",
+    problem: "Course assignment: index a big set of pages and make search usable.",
+    solution: "Parse → index → rank, with a thin query UI and optional summarization.",
+    contribution: "Indexer, searcher/ranker, document store bits, and the app entrypoints.",
+    technologies: ["Python"],
   },
   {
     id: "file-system",
     name: "Contiguous file system",
-    subtitle: "CS 143B — operating systems",
-    label: "Coursework",
+    subtitle: "CS 143B",
+    label: "Python",
     kind: "coursework",
     featured: false,
     year: "2026",
-    summary:
-      "Python implementation of a contiguous-allocation file system against a specified command protocol.",
-    problem:
-      "Implement file-system operations that match a course harness and I/O protocol.",
-    solution:
-      "CLI-driven contiguous allocator with the required create/open/read/write semantics.",
-    contribution:
-      "Implemented the operations and verified them with scripted input/output runs.",
-    technologies: ["Python", "Operating systems"],
+    summary: "File system ops against the course CLI harness.",
+    problem: "Implement the specified contiguous allocator and command protocol.",
+    solution: "Python CLI that create/open/read/writes the way the grader expects.",
+    contribution: "Ops implementation plus scripted input/output checks.",
+    technologies: ["Python"],
     githubUrl: "https://github.com/nphueklieng/cs143b-project1-file-system",
   },
 ];

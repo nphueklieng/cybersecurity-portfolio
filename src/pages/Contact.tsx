@@ -4,20 +4,17 @@ import { assetUrl } from "@/lib/assets";
 
 export function Contact() {
   return (
-    <div className="animate-rise mx-auto max-w-xl space-y-10">
+    <div className="max-w-lg space-y-8">
       <header>
-        <p className="font-mono text-xs tracking-[0.14em] text-[var(--color-accent)] uppercase">
-          Contact
-        </p>
-        <h1 className="font-display mt-3 text-4xl font-bold sm:text-5xl">Let’s talk</h1>
+        <h1 className="font-display text-3xl font-semibold sm:text-4xl">Contact</h1>
         <p className="mt-4 text-[16px] leading-relaxed text-[var(--color-muted)]">
-          For internships, security-minded software roles, or a walkthrough of project code,
-          email is best.
+          Email is the fastest way to reach me. Happy to talk internships or walk through project
+          code on a call.
         </p>
       </header>
 
-      <dl className="surface space-y-5 rounded-xl p-5 text-sm sm:p-6">
-        <div className="sm:grid sm:grid-cols-[6rem_1fr] sm:gap-4">
+      <dl className="space-y-4 border-t border-[var(--color-line)] pt-6 text-sm">
+        <div className="sm:grid sm:grid-cols-[5.5rem_1fr] sm:gap-4">
           <dt className="text-[var(--color-faint)]">Email</dt>
           <dd>
             <a
@@ -28,7 +25,7 @@ export function Contact() {
             </a>
           </dd>
         </div>
-        <div className="sm:grid sm:grid-cols-[6rem_1fr] sm:gap-4">
+        <div className="sm:grid sm:grid-cols-[5.5rem_1fr] sm:gap-4">
           <dt className="text-[var(--color-faint)]">LinkedIn</dt>
           <dd>
             <ExternalLink
@@ -39,7 +36,7 @@ export function Contact() {
             </ExternalLink>
           </dd>
         </div>
-        <div className="sm:grid sm:grid-cols-[6rem_1fr] sm:gap-4">
+        <div className="sm:grid sm:grid-cols-[5.5rem_1fr] sm:gap-4">
           <dt className="text-[var(--color-faint)]">GitHub</dt>
           <dd>
             <ExternalLink
@@ -50,18 +47,18 @@ export function Contact() {
             </ExternalLink>
           </dd>
         </div>
-        <div className="sm:grid sm:grid-cols-[6rem_1fr] sm:gap-4">
-          <dt className="text-[var(--color-faint)]">Based in</dt>
+        <div className="sm:grid sm:grid-cols-[5.5rem_1fr] sm:gap-4">
+          <dt className="text-[var(--color-faint)]">Location</dt>
           <dd className="text-[var(--color-muted)]">{profile.location}</dd>
         </div>
       </dl>
 
       <a
         href={assetUrl("resume.pdf")}
-        className="inline-block rounded-md bg-[var(--color-accent)] px-4 py-2.5 text-sm font-semibold text-[#080b10] no-underline hover:opacity-90"
+        className="inline-block text-sm text-[var(--color-accent)] no-underline hover:underline"
         download
       >
-        Resume (PDF)
+        Resume PDF
       </a>
     </div>
   );

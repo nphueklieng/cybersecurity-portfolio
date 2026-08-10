@@ -22,7 +22,7 @@ export function ProjectDetail() {
     <article className="page-section max-w-3xl pt-10">
       <Link
         to={{ pathname: "/", hash: "projects" }}
-        className="text-sm text-[#555] no-underline transition-colors hover:text-[#8faec9]"
+        className="text-sm text-[#555] no-underline transition-colors hover:text-[var(--color-role)]"
       >
         Back to work
       </Link>
@@ -39,7 +39,7 @@ export function ProjectDetail() {
         {project.githubUrl ? (
           <ExternalLink
             href={project.githubUrl}
-            className="mt-6 inline-block text-sm text-[#8faec9] no-underline transition-colors hover:text-[#e8e8e8]"
+            className="mt-6 inline-block text-sm text-[var(--color-role)] no-underline transition-colors hover:text-[#e8e8e8]"
           >
             GitHub
           </ExternalLink>
@@ -48,7 +48,7 @@ export function ProjectDetail() {
             Code is not public yet.{" "}
             <a
               href={`mailto:${profile.email}?subject=${encodeURIComponent(`${project.name} walkthrough`)}`}
-              className="text-[#8faec9] no-underline transition-colors hover:text-[#e8e8e8]"
+              className="text-[var(--color-role)] no-underline transition-colors hover:text-[#e8e8e8]"
             >
               Email for a walkthrough
             </a>

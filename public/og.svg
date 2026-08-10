@@ -1,12 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
   <rect width="1200" height="630" fill="#080808"/>
+  <ellipse cx="600" cy="-40" rx="520" ry="280" fill="rgba(232,174,187,0.18)"/>
   <rect x="0" y="0" width="1200" height="630" fill="url(#grid)" opacity="0.35"/>
   <defs>
     <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
       <path d="M48 0H0V48" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
     </pattern>
   </defs>
-  <text x="96" y="280" fill="#e8e8e8" font-family="Space Grotesk, Arial, sans-serif" font-size="58" font-weight="300">Duangchanok Phueklieng</text>
-  <text x="96" y="350" fill="#8faec9" font-family="IBM Plex Mono, monospace" font-size="26">Authorization for AI agents</text>
-  <text x="96" y="410" fill="#888888" font-family="IBM Plex Sans, Arial, sans-serif" font-size="24">UC Irvine CS / GPA 3.97</text>
+  <text x="96" y="280" fill="#e8e8e8" font-family="DM Sans, Arial, sans-serif" font-size="58" font-weight="300">Duangchanok Phueklieng</text>
+  <text x="96" y="350" fill="#e8aebb" font-family="JetBrains Mono, monospace" font-size="26">Authorization for AI agents</text>
+  <text x="96" y="410" fill="#888888" font-family="DM Sans, Arial, sans-serif" font-size="24">UC Irvine CS / GPA 3.97</text>
 </svg>

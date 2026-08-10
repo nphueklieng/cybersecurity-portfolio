@@ -7,28 +7,28 @@
     <path d="M0 80 H1200 M0 160 H1200 M0 240 H1200 M0 320 H1200 M0 400 H1200 M0 480 H1200 M0 560 H1200"/>
     <path d="M80 0 V640 M160 0 V640 M240 0 V640 M320 0 V640 M400 0 V640 M480 0 V640 M560 0 V640 M640 0 V640 M720 0 V640 M800 0 V640 M880 0 V640 M960 0 V640 M1040 0 V640 M1120 0 V640"/>
   </g>
-  <text x="48" y="52" fill="#8faec9" font-family="IBM Plex Mono, monospace" font-size="18" font-weight="500">AetherX / capability grants</text>
+  <text x="48" y="52" fill="#e8aebb" font-family="IBM Plex Mono, monospace" font-size="18" font-weight="500">AetherX / capability grants</text>
   <text x="48" y="78" fill="#555555" font-family="IBM Plex Mono, monospace" font-size="13">clear() / ask-allow-deny / receipts</text>
 
-  <rect x="48" y="220" width="180" height="100" fill="#080808" stroke="#8faec9" stroke-width="2"/>
+  <rect x="48" y="220" width="180" height="100" fill="#080808" stroke="#e8aebb" stroke-width="2"/>
   <text x="138" y="266" text-anchor="middle" fill="#e8e8e8" font-family="Space Grotesk, sans-serif" font-size="22">Agent</text>
   <text x="138" y="292" text-anchor="middle" fill="#888888" font-family="IBM Plex Mono, monospace" font-size="12">identity only</text>
 
-  <path d="M228 270 H300" stroke="#8faec9" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
-  <text x="264" y="256" text-anchor="middle" fill="#8faec9" font-family="IBM Plex Mono, monospace" font-size="12">clear()</text>
+  <path d="M228 270 H300" stroke="#e8aebb" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <text x="264" y="256" text-anchor="middle" fill="#e8aebb" font-family="IBM Plex Mono, monospace" font-size="12">clear()</text>
 
-  <rect x="300" y="220" width="180" height="100" fill="#080808" stroke="#8faec9" stroke-width="2.5"/>
+  <rect x="300" y="220" width="180" height="100" fill="#080808" stroke="#e8aebb" stroke-width="2.5"/>
   <text x="390" y="266" text-anchor="middle" fill="#e8e8e8" font-family="Space Grotesk, sans-serif" font-size="22">Grant</text>
   <text x="390" y="292" text-anchor="middle" fill="#888888" font-family="IBM Plex Mono, monospace" font-size="12">scoped capability</text>
 
-  <path d="M480 270 H552" stroke="#8faec9" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M480 270 H552" stroke="#e8aebb" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
 
   <rect x="552" y="220" width="180" height="100" fill="#080808" stroke="#888888" stroke-width="2"/>
   <text x="642" y="258" text-anchor="middle" fill="#e8e8e8" font-family="Space Grotesk, sans-serif" font-size="20">Human</text>
   <text x="642" y="282" text-anchor="middle" fill="#e8e8e8" font-family="Space Grotesk, sans-serif" font-size="20">approval</text>
-  <text x="642" y="304" text-anchor="middle" fill="#8faec9" font-family="IBM Plex Mono, monospace" font-size="12">ask mode</text>
+  <text x="642" y="304" text-anchor="middle" fill="#e8aebb" font-family="IBM Plex Mono, monospace" font-size="12">ask mode</text>
 
-  <path d="M732 270 H804" stroke="#8faec9" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M732 270 H804" stroke="#e8aebb" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
 
   <rect x="804" y="220" width="180" height="100" fill="#080808" stroke="#888888" stroke-width="2"/>
   <text x="894" y="266" text-anchor="middle" fill="#e8e8e8" font-family="Space Grotesk, sans-serif" font-size="22">Connector</text>
@@ -36,23 +36,23 @@
 
   <path d="M894 320 V380" stroke="#555555" stroke-width="1.5" fill="none" marker-end="url(#arrowGray)"/>
 
-  <rect x="780" y="380" width="228" height="88" fill="#080808" stroke="#8faec9" stroke-width="2"/>
+  <rect x="780" y="380" width="228" height="88" fill="#080808" stroke="#e8aebb" stroke-width="2"/>
   <text x="894" y="420" text-anchor="middle" fill="#e8e8e8" font-family="Space Grotesk, sans-serif" font-size="22">Receipt</text>
-  <text x="894" y="446" text-anchor="middle" fill="#8faec9" font-family="IBM Plex Mono, monospace" font-size="12">append-only audit</text>
+  <text x="894" y="446" text-anchor="middle" fill="#e8aebb" font-family="IBM Plex Mono, monospace" font-size="12">append-only audit</text>
 
   <rect x="48" y="420" width="320" height="120" fill="#080808" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
-  <text x="68" y="456" fill="#8faec9" font-family="IBM Plex Mono, monospace" font-size="13">LOOP</text>
+  <text x="68" y="456" fill="#e8aebb" font-family="IBM Plex Mono, monospace" font-size="13">LOOP</text>
   <text x="68" y="484" fill="#888888" font-family="IBM Plex Sans, sans-serif" font-size="16">grant -&gt; approve -&gt; act -&gt; receipt -&gt; revoke</text>
   <text x="68" y="512" fill="#555555" font-family="IBM Plex Mono, monospace" font-size="12">proof script runs this locally</text>
 
   <rect x="400" y="420" width="300" height="120" fill="#080808" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
-  <text x="420" y="456" fill="#8faec9" font-family="IBM Plex Mono, monospace" font-size="13">SURFACE</text>
+  <text x="420" y="456" fill="#e8aebb" font-family="IBM Plex Mono, monospace" font-size="13">SURFACE</text>
   <text x="420" y="484" fill="#888888" font-family="IBM Plex Sans, sans-serif" font-size="16">Next.js app / REST / SDK / MCP</text>
   <text x="420" y="512" fill="#555555" font-family="IBM Plex Mono, monospace" font-size="12">same contract end to end</text>
 
   <defs>
     <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-      <path d="M0 0 L8 4 L0 8 Z" fill="#8faec9"/>
+      <path d="M0 0 L8 4 L0 8 Z" fill="#e8aebb"/>
     </marker>
     <marker id="arrowGray" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
       <path d="M0 0 L8 4 L0 8 Z" fill="#555555"/>

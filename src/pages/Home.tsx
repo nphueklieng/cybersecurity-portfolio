@@ -22,7 +22,7 @@ export function Home() {
     <div>
       <section
         id="hero"
-        className="relative z-[1] flex min-h-[calc(100svh-60px)] flex-col items-center justify-center px-6 py-16 text-center"
+        className="relative z-[1] flex min-h-[calc(100svh-60px)] flex-col items-center justify-center px-6 py-20 text-center"
         aria-labelledby="hero-heading"
       >
         <h1 id="hero-heading" className="hero-name fu d1">

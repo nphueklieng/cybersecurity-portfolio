@@ -8,8 +8,12 @@ export type Project = {
   label: string;
   kind: ProjectKind;
   featured: boolean;
+  /** Homepage lead row (AIOS / AetherX). */
+  flagship?: boolean;
   year: string;
   summary: string;
+  /** One-line impact for homepage cards. */
+  impact?: string;
   problem: string;
   solution: string;
   contribution: string;
@@ -30,7 +34,9 @@ export const projects: Project[] = [
     label: "Control plane",
     kind: "product",
     featured: true,
+    flagship: true,
     year: "2026",
+    impact: "Deny-by-default authorize path, append-only ledger, and tenant kill-switch.",
     summary:
       "A multi-tenant control plane for registering agents, enforcing policy on the authorize path, recording decisions, and shutting risky agents down quickly.",
     problem:
@@ -70,7 +76,9 @@ export const projects: Project[] = [
     label: "Agent authorization",
     kind: "product",
     featured: true,
+    flagship: true,
     year: "2026",
+    impact: "Scoped clear() grants with approvals, revoke, and immutable receipts.",
     summary:
       "A clearinghouse where agents request scoped capabilities, humans approve or revoke, and every side effect becomes a receipt.",
     problem:
@@ -100,6 +108,7 @@ export const projects: Project[] = [
     kind: "product",
     featured: true,
     year: "2025–2026",
+    impact: "Trust-gated features, moderated media, and hardened production deploy.",
     summary:
       "Full-stack anonymous social chat: verified email, pseudonyms, trust scores, text/video moderation, and a WebRTC recording pipeline with object storage.",
     problem:
@@ -139,6 +148,7 @@ export const projects: Project[] = [
     kind: "product",
     featured: true,
     year: "2024–Present",
+    impact: "10+ features shipped with a 15-person campus product team.",
     summary:
       "Campus collaboration building a mentorship and professional networking app for early-career users.",
     problem:
@@ -192,6 +202,8 @@ export const projects: Project[] = [
 ];
 
 export const featuredProjects = projects.filter((p) => p.featured);
+export const flagshipProjects = projects.filter((p) => p.flagship);
+export const supportingProjects = projects.filter((p) => p.featured && !p.flagship);
 export const courseworkProjects = projects.filter((p) => p.kind === "coursework");
 
 export function getProject(id: string): Project | undefined {

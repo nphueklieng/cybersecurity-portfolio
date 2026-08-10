@@ -21,6 +21,10 @@ export function About() {
         ))}
       </div>
 
+      <p className="surface rounded-xl p-5 font-mono text-sm leading-relaxed text-[var(--color-muted)]">
+        {profile.agentRiskNote}
+      </p>
+
       <section aria-labelledby="edu-heading">
         <h2 id="edu-heading" className="font-display text-2xl font-bold">
           Education
@@ -31,7 +35,7 @@ export function About() {
             {profile.education.degree} · {profile.education.start}–{profile.education.end}
           </p>
           <p className="mt-2 font-mono text-sm text-[var(--color-accent)]">
-            GPA {profile.education.gpa}
+            GPA {profile.education.gpa} / 4.00
           </p>
         </div>
       </section>

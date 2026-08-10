@@ -7,42 +7,43 @@ import { assetUrl } from "@/lib/assets";
 
 export function Home() {
   return (
-    <div className="space-y-16">
+    <div className="space-y-14">
       <section aria-labelledby="hero-heading">
         <h1 id="hero-heading" className="font-display text-4xl font-semibold sm:text-5xl">
           {profile.displayName}
         </h1>
-        <p className="mt-3 text-lg text-[var(--color-muted)]">{profile.title}</p>
+        <p className="mt-3 text-[15px] text-[var(--color-ink)]">
+          {profile.title} · GPA {profile.education.gpa} · {profile.location}
+        </p>
         <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-[var(--color-muted)]">
           {profile.tagline}
         </p>
-        <p className="mt-4 text-sm text-[var(--color-faint)]">{profile.location}</p>
+        <p className="mt-3 text-sm text-[var(--color-faint)]">
+          Looking for SWE / security engineering internships.
+        </p>
 
         <p className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-sm">
           <a
             href={assetUrl("resume.pdf")}
-            className="text-[var(--color-accent)] no-underline hover:underline"
+            className="font-medium text-[var(--color-accent)] no-underline hover:underline"
             download
           >
             Resume
+          </a>
+          <a href="#work" className="text-[var(--color-muted)] no-underline hover:text-[var(--color-accent)]">
+            Projects
           </a>
           <a
             href={`mailto:${profile.email}`}
             className="text-[var(--color-muted)] no-underline hover:text-[var(--color-accent)]"
           >
-            {profile.email}
+            Email
           </a>
           <ExternalLink
             href={profile.linkedin}
             className="text-[var(--color-muted)] no-underline hover:text-[var(--color-accent)]"
           >
             LinkedIn
-          </ExternalLink>
-          <ExternalLink
-            href={profile.github}
-            className="text-[var(--color-muted)] no-underline hover:text-[var(--color-accent)]"
-          >
-            GitHub
           </ExternalLink>
         </p>
       </section>
@@ -51,23 +52,46 @@ export function Home() {
         <h2 id="work-heading" className="font-display text-2xl font-semibold">
           Projects
         </h2>
-
         <div className="mt-6">
           {flagshipProjects.map((project) => (
             <ProjectCard key={project.id} project={project} featured />
           ))}
-          {supportingProjects.map((project) => (
-            <ProjectCard key={project.id} project={project} />
-          ))}
         </div>
       </section>
 
+      <section aria-labelledby="more-heading">
+        <h2 id="more-heading" className="text-sm font-medium text-[var(--color-faint)]">
+          Also
+        </h2>
+        <ul className="mt-3 space-y-0">
+          {supportingProjects.map((project) => (
+            <li
+              key={project.id}
+              className="flex flex-wrap items-baseline justify-between gap-2 border-t border-[var(--color-line)] py-3 text-sm"
+            >
+              <div>
+                <Link
+                  to={`/work/${project.id}`}
+                  className="font-medium text-[var(--color-ink)] no-underline hover:text-[var(--color-accent)]"
+                >
+                  {project.name}
+                </Link>
+                <span className="text-[var(--color-faint)]">
+                  {" "}
+                  — {project.impact ?? project.subtitle}
+                </span>
+              </div>
+              <span className="text-[var(--color-faint)]">{project.year}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <p className="text-sm text-[var(--color-faint)]">
-        Coursework and the rest of my background are on the{" "}
+        School, experience, and coursework →{" "}
         <Link to="/about" className="text-[var(--color-accent)] no-underline hover:underline">
-          about page
+          about
         </Link>
-        .
       </p>
     </div>
   );

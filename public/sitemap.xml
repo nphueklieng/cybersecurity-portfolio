@@ -1,37 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.w3.org/2000/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://nphueklieng.github.io/cybersecurity-portfolio/</loc>
+    <loc>https://nphueklieng.github.io/portfolio/</loc>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://nphueklieng.github.io/cybersecurity-portfolio/about</loc>
+    <loc>https://nphueklieng.github.io/portfolio/about</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://nphueklieng.github.io/cybersecurity-portfolio/contact</loc>
+    <loc>https://nphueklieng.github.io/portfolio/contact</loc>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://nphueklieng.github.io/cybersecurity-portfolio/work/aios</loc>
+    <loc>https://nphueklieng.github.io/portfolio/work/aios</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://nphueklieng.github.io/cybersecurity-portfolio/work/aetherx</loc>
+    <loc>https://nphueklieng.github.io/portfolio/work/aetherx</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://nphueklieng.github.io/cybersecurity-portfolio/work/gurtyo</loc>
+    <loc>https://nphueklieng.github.io/portfolio/work/gurtyo</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://nphueklieng.github.io/cybersecurity-portfolio/work/fusion-ics</loc>
+    <loc>https://nphueklieng.github.io/portfolio/work/fusion-ics</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

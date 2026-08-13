@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nphueklieng.github.io/cybersecurity-portfolio/sitemap.xml
+Sitemap: https://nphueklieng.github.io/portfolio/sitemap.xml

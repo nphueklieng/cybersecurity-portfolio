@@ -2,7 +2,7 @@
 
 Personal site for **Duangchanok Phueklieng** (UC Irvine CS).
 
-**Live:** https://nphueklieng.github.io/cybersecurity-portfolio/
+**Live:** https://nphueklieng.github.io/portfolio/
 
 ## Stack
 
@@ -18,7 +18,7 @@ npm run build
 npm run resume
 ```
 
-Production builds use base path `/cybersecurity-portfolio/`.
+Production builds use base path `/portfolio/`.
 
 ## Customize
 

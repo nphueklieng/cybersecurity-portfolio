@@ -25,5 +25,5 @@ export const profile = {
     "CS student at UC Irvine. I got into this work while building agent tooling and realizing access was often just a shared API key. That led me into identity, scoped permissions, approval flows, ledgers, and kill switches.",
     "I also ship product work on campus in React, Node, and Postgres. I care about the boring parts: sessions, rate limits, secrets that never land in git. If you're hiring interns who can own a real piece of a system, email me.",
   ],
-  siteUrl: "https://nphueklieng.github.io/cybersecurity-portfolio",
+  siteUrl: "https://nphueklieng.github.io/portfolio",
 } as const;
